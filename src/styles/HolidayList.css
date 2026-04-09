@@ -1,0 +1,129 @@
+/* Holiday list container */
+.holiday-list {
+  border-top: 1px solid #e2e8f0;
+  padding: 1.2rem 2.5rem 1.5rem 2.5rem;
+}
+
+/* Title row */
+.holiday-list-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #64748b;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Data source badge */
+.data-source-badge {
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.data-source-badge.api {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.data-source-badge.fallback {
+  background-color: #f1f5f9;
+  color: #64748b;
+}
+
+/* Empty state */
+.holiday-list-empty {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  font-style: italic;
+}
+
+/* Holiday items row */
+.holiday-items-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Holiday card */
+.holiday-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #f1f5f9;
+  border-radius: 8px;
+  background-color: #fafafa;
+  cursor: default;
+  white-space: nowrap;
+}
+
+/* Date badge */
+.holiday-date-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--primary-color, #0ea5e9);
+  border-radius: 4px;
+  padding: 2px 5px;
+  white-space: nowrap;
+}
+
+.holiday-date-badge.festival {
+  background-color: #ea580c;
+}
+
+/* Holiday name */
+.holiday-name {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+/* Type tag */
+.holiday-type-tag {
+  font-size: 0.6rem;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.holiday-type-tag.national {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.holiday-type-tag.festival {
+  background-color: #ffedd5;
+  color: #c2410c;
+}
+
+.holiday-type-tag.observance {
+  background-color: #f0f9ff;
+  color: #0369a1;
+}
+
+/* Year note */
+.holiday-year-note {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .holiday-list {
+    padding: 1rem 1.5rem;
+  }
+}

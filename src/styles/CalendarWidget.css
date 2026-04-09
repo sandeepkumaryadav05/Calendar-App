@@ -1,0 +1,24 @@
+
+/* Import all the style files we need */
+@import './CalendarCard.css';
+@import './HeroSection.css';
+@import './NotesSidebar.css';
+@import './CalendarGrid.css';
+@import './HolidayList.css';
+
+/* Main container for the calendar */
+.calendar-body {
+  display: flex; 
+  flex-direction: row;
+  padding: 2.5rem; 
+  gap: 3rem; 
+}
+
+/* Make it responsive for mobile screens */
+@media (max-width: 768px) {
+  .calendar-body {
+    flex-direction: column-reverse; 
+    padding: 1.5rem;
+    gap: 2rem;
+  }
+}

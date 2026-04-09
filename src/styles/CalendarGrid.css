@@ -1,0 +1,190 @@
+/* Calendar grid section layout */
+.calendar-grid-section {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header with navigation buttons */
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+/* Previous / Next buttons */
+.nav-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.nav-button:hover {
+  background-color: #d8d8d8;
+  color: #0ea5e9;
+}
+
+/* Hidden month label (can be used if needed) */
+.month-label {
+  display: none;
+}
+
+/* Week days row (Sun, Mon, etc.) */
+.days-of-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin-bottom: 0.5rem;
+}
+
+.days-of-week div {
+  padding-bottom: 0.5rem;
+}
+
+/* Main calendar grid */
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px 0;
+}
+
+/* Individual day cell */
+.day-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  color: #1e293b;
+  margin: 2px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Wrapper for range selection background */
+.day-cell-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hover effect (only for current month days) */
+.day-cell:hover:not(.other-month) {
+  background-color: #e2e8f0;
+}
+
+/* Days from previous/next month */
+.day-cell.other-month {
+  color: #cbd5e1;
+  cursor: default;
+}
+
+/* Highlight range between selected dates */
+.day-cell-wrapper.in-range::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  background-color: #e0f2fe;
+  z-index: 1;
+}
+
+/* Start date half highlight */
+.day-cell-wrapper.start-date::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 50%;
+  right: 0;
+  background-color: #e0f2fe;
+  z-index: 1;
+}
+
+/* End date half highlight */
+.day-cell-wrapper.end-date::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  right: 50%;
+  background-color: #e0f2fe;
+  z-index: 1;
+}
+
+/* Single day selection fix */
+.day-cell-wrapper.start-date.end-date::before {
+  display: none;
+}
+
+/* Selected start & end dates */
+.day-cell.start-date,
+.day-cell.end-date {
+  background-color: #0ea5e9 !important;
+  color: white !important;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(14, 165, 233, 0.4);
+}
+
+/* Highlight today's date */
+.day-cell.today:not(.start-date):not(.end-date) {
+  border: 1px solid #0ea5e9;
+  color: #0ea5e9;
+  font-weight: 700;
+}
+
+/* Weekend styling */
+.weekend-text {
+  color: #0ea5e9 !important;
+}
+
+/* Page flip animation */
+@keyframes flipDown {
+  0% {
+    transform: perspective(1200px) rotateX(-90deg);
+    opacity: 0;
+  }
+  100% {
+    transform: perspective(1200px) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+/* Apply flip animation */
+.calendar-page-flip {
+  animation: flipDown 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  transform-origin: top center;
+  backface-visibility: hidden;
+}
+
+/* Small dot indicator for holidays */
+.holiday-dot {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: #ea580c;
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
